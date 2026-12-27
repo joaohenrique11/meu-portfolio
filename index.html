@@ -5,27 +5,41 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="Portfólio de João Henrique — Cibersegurança, Blue Team, SIEM e Desenvolvimento Web em Garanhuns, PE.">
+        content="Portfólio de João Henrique — Cibersegurança, Blue Team, SIEM e Desenvolvimento Web em Garanhuns, PE."
+        data-i18n-attr="content:meta.description">
     <meta name="theme-color" content="#070b14">
-    <title>Portfólio | João Henrique</title>
+    <title data-i18n="meta.title">Portfólio | João Henrique</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a class="skip-link" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
     <div class="noise" aria-hidden="true"></div>
     <div class="scroll-progress" aria-hidden="true"></div>
     <div class="pointer-light" aria-hidden="true"></div>
 
     <header class="site-header">
-        <a class="brand" href="#home" aria-label="Voltar ao início do portfólio">João Henrique</a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
-        <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
-            <a href="#home">Home</a>
-            <a href="#projetos">Projetos</a>
-            <a href="#sobre">Sobre</a>
-            <a href="#contato">Contato</a>
-        </nav>
+        <a class="brand" href="#home" aria-label="Voltar ao início do portfólio"
+            data-i18n-attr="aria-label:nav.brandAria">João Henrique</a>
+
+        <div class="header-actions">
+            <nav id="main-nav" class="main-nav" aria-label="Navegação principal"
+                data-i18n-attr="aria-label:nav.aria">
+                <a href="#home" data-i18n="nav.home">Home</a>
+                <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+                <a href="#sobre" data-i18n="nav.about">Sobre</a>
+                <a href="#contato" data-i18n="nav.contact">Contato</a>
+            </nav>
+
+            <div class="lang-switch" role="group" aria-label="Selecionar idioma"
+                data-i18n-attr="aria-label:nav.langAria">
+                <button class="lang-btn is-active" type="button" data-lang="pt-BR" aria-pressed="true">PT-BR</button>
+                <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">ENG</button>
+            </div>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"
+                data-i18n="nav.menu">Menu</button>
+        </div>
     </header>
 
     <main id="conteudo">
@@ -42,34 +56,37 @@
                 <b class="orbit-node node-sec">SEC</b>
             </div>
 
-            <p class="eyebrow reveal">Cibersegurança • Blue Team • Desenvolvimento Web</p>
+            <p class="eyebrow reveal" data-i18n="hero.eyebrow">Cibersegurança • Blue Team • Desenvolvimento Web</p>
             <h1 class="reveal">
-                <span class="hero-main">Olá, eu sou</span>
+                <span class="hero-main" data-i18n="hero.greeting">Olá, eu sou</span>
                 <span class="hero-accent">João Henrique.</span>
             </h1>
 
-            <div class="hero-tech-flow reveal" aria-label="Linux, Pentest, SIEM e Defesa">
-                <span>LINUX</span><i>→</i><span>PENTEST</span><i>→</i><span>SIEM</span><i>→</i><span>DEFESA</span>
+            <div class="hero-tech-flow reveal" aria-label="Linux, Pentest, SIEM e Defesa"
+                data-i18n-attr="aria-label:hero.flowAria">
+                <span>LINUX</span><i>→</i><span>PENTEST</span><i>→</i><span>SIEM</span><i>→</i><span
+                    data-i18n="hero.flowDefense">DEFESA</span>
             </div>
 
             <div class="hero-bottom reveal">
                 <div class="hero-intro">
-                    <p>Em formação em cibersegurança, aprendendo como os sistemas funcionam para entender onde eles falham.</p>
+                    <p data-i18n="hero.bio">Em formação em cibersegurança, aprendendo como os sistemas funcionam para entender onde eles falham.</p>
                     <div class="hero-metrics">
-                        <span><strong>03</strong><small>projetos</small></span>
+                        <span><strong>03</strong><small data-i18n="hero.metricProjects">projetos</small></span>
                         <span><strong>ADS</strong><small>IFPE Garanhuns</small></span>
-                        <span><strong>SOC</strong><small>foco blue team</small></span>
+                        <span><strong>SOC</strong><small data-i18n="hero.metricFocus">foco blue team</small></span>
                     </div>
                 </div>
-                <a class="round-link" href="#projetos" aria-label="Ver Projetos">
-                    <span>Ver Projetos</span>
+                <a class="round-link" href="#projetos" aria-label="Ver Projetos"
+                    data-i18n-attr="aria-label:hero.cta">
+                    <span data-i18n="hero.cta">Ver Projetos</span>
                     <b>↓</b>
                 </a>
             </div>
 
             <div class="hero-status reveal">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span>Disponível para trabalho</span>
+                <span data-i18n="hero.status">Disponível para trabalho</span>
                 <em>Garanhuns, PE</em>
             </div>
         </section>
@@ -77,35 +94,35 @@
         <section class="projects section-pad" id="projetos">
             <div class="section-head reveal">
                 <div>
-                    <p class="section-index">01 / PROJETOS</p>
-                    <h2>Projetos<br>selecionados.</h2>
+                    <p class="section-index" data-i18n="projects.index">01 / PROJETOS</p>
+                    <h2 data-i18n-html="projects.title">Projetos<br>selecionados.</h2>
                 </div>
-                <p>Monitoramento de logs, simulações ofensivas em ambiente controlado e segurança aplicada ao desenvolvimento web.</p>
+                <p data-i18n="projects.subtitle">Monitoramento de logs, simulações ofensivas em ambiente controlado e segurança aplicada ao desenvolvimento web.</p>
             </div>
 
             <article class="feature-card reveal">
                 <div class="feature-media" aria-hidden="true">
-                    <span class="media-label">Projeto em destaque</span>
+                    <span class="media-label" data-i18n="projects.featuredBadge">Projeto em destaque</span>
                     <div class="siem-panel">
                         <div class="siem-top">
-                            <span>BLUEEYE SIEM // MONITOR DE EVENTOS</span>
-                            <em><i></i> DETECÇÃO ATIVA</em>
+                            <span data-i18n="siem.header">BLUEEYE SIEM // MONITOR DE EVENTOS</span>
+                            <em><i></i> <span data-i18n="siem.active">DETECÇÃO ATIVA</span></em>
                         </div>
                         <div class="siem-flow">
-                            <div><b>01</b><span>COLETA</span><small>Logs SSH</small></div><i>→</i>
-                            <div><b>02</b><span>PARSER</span><small>Normalização</small></div><i>→</i>
-                            <div><b>03</b><span>REGRAS</span><small>Brute Force</small></div><i>→</i>
-                            <div><b>04</b><span>ALERTA</span><small>Telegram</small></div>
+                            <div><b>01</b><span data-i18n="siem.step1Title">COLETA</span><small data-i18n="siem.step1Sub">Logs SSH</small></div><i>→</i>
+                            <div><b>02</b><span>PARSER</span><small data-i18n="siem.step2Sub">Normalização</small></div><i>→</i>
+                            <div><b>03</b><span data-i18n="siem.step3Title">REGRAS</span><small>Brute Force</small></div><i>→</i>
+                            <div><b>04</b><span data-i18n="siem.step4Title">ALERTA</span><small>Telegram</small></div>
                         </div>
                         <div class="siem-logs">
                             <div class="siem-log-head">
-                                <span>EVENTOS NORMALIZADOS • SQLITE</span>
+                                <span data-i18n="siem.logsHeader">EVENTOS NORMALIZADOS • SQLITE</span>
                                 <b>MITRE ATT&amp;CK</b>
                             </div>
                             <div class="siem-log-rows">
-                                <div><span class="badge-warn">ALERT</span><code>ssh.failed_login — threshold atingido por IP</code></div>
-                                <div><span class="badge-info">STORE</span><code>app/parser.py → evento normalizado salvo</code></div>
-                                <div><span class="badge-ok">NOTIFY</span><code>Alerta enviado via Telegram Bot API</code></div>
+                                <div><span class="badge-warn">ALERT</span><code data-i18n="siem.log1">ssh.failed_login — threshold atingido por IP</code></div>
+                                <div><span class="badge-info">STORE</span><code data-i18n="siem.log2">app/parser.py → evento normalizado salvo</code></div>
+                                <div><span class="badge-ok">NOTIFY</span><code data-i18n="siem.log3">Alerta enviado via Telegram Bot API</code></div>
                             </div>
                         </div>
                     </div>
@@ -117,7 +134,7 @@
                         <span>Blue Team • SIEM • Python</span>
                     </div>
                     <h3>BlueEye SIEM</h3>
-                    <p>
+                    <p data-i18n="projects.blueeyeDesc">
                         SIEM leve desenvolvido com Python e FastAPI para coleta e normalização de logs em SQLite,
                         detecção baseada em regras — como tentativas de força bruta em SSH — e envio automático de
                         alertas via Telegram, com ambiente pronto para execução em Docker.
@@ -132,29 +149,30 @@
                     </div>
                     <a class="text-link" href="https://github.com/joaohenrique11/blueeye-siem" target="_blank"
                         rel="noopener noreferrer">
-                        Ver Projeto <b>↗</b>
+                        <span data-i18n="projects.viewProject">Ver Projeto</span> <b>↗</b>
                     </a>
                 </div>
             </article>
 
             <div class="project-toolbar reveal">
-                <p>Outros projetos</p>
-                <span class="toolbar-badge">PENTEST &amp; SEGURANÇA WEB</span>
+                <p data-i18n="projects.otherTitle">Outros projetos</p>
+                <span class="toolbar-badge" data-i18n="projects.otherBadge">PENTEST &amp; SEGURANÇA WEB</span>
             </div>
 
             <div class="project-grid">
                 <article class="project-card reveal">
                     <div class="card-visual media-visual">
                         <img class="img-projeto" src="assets/01-medusa-ftp-bruteforce.png"
-                            alt="Terminal do Kali Linux executando ataque de força bruta em FTP com Medusa">
+                            alt="Terminal do Kali Linux executando ataque de força bruta em FTP com Medusa"
+                            data-i18n-attr="alt:projects.medusaAlt">
                     </div>
                     <div class="card-body">
                         <div class="project-meta">
                             <span>02</span>
-                            <span>Kali Linux • Segurança Ofensiva</span>
+                            <span data-i18n="projects.medusaMeta">Kali Linux • Segurança Ofensiva</span>
                         </div>
-                        <h3>Laboratório de Força Bruta com Medusa</h3>
-                        <p>
+                        <h3 data-i18n="projects.medusaTitle">Laboratório de Força Bruta com Medusa</h3>
+                        <p data-i18n="projects.medusaDesc">
                             Simulação de ataques de força bruta em FTP, DVWA e SMB utilizando Kali Linux e Medusa em
                             ambiente controlado.
                         </p>
@@ -166,7 +184,7 @@
                         </div>
                         <a class="text-link" href="https://github.com/joaohenrique11/medusa-bruteforce-lab.git"
                             target="_blank" rel="noopener noreferrer">
-                            Ver Projeto <b>↗</b>
+                            <span data-i18n="projects.viewProject">Ver Projeto</span> <b>↗</b>
                         </a>
                     </div>
                 </article>
@@ -174,15 +192,16 @@
                 <article class="project-card reveal">
                     <div class="card-visual media-visual">
                         <img class="img-projeto img-light-screen" src="assets/projeto-verificador-de-senhas.png"
-                            alt="Interface do Verificador de Força de Senhas">
+                            alt="Interface do Verificador de Força de Senhas"
+                            data-i18n-attr="alt:projects.passwordAlt">
                     </div>
                     <div class="card-body">
                         <div class="project-meta">
                             <span>03</span>
-                            <span>Frontend • Segurança</span>
+                            <span data-i18n="projects.passwordMeta">Frontend • Segurança</span>
                         </div>
-                        <h3>Verificador de Força de Senhas</h3>
-                        <p>
+                        <h3 data-i18n="projects.passwordTitle">Verificador de Força de Senhas</h3>
+                        <p data-i18n="projects.passwordDesc">
                             Verificador de Força de Senhas construído com HTML, CSS e JavaScript para validação de
                             critérios de complexidade.
                         </p>
@@ -190,11 +209,11 @@
                             <span>HTML</span>
                             <span>CSS</span>
                             <span>JavaScript</span>
-                            <span>Segurança</span>
+                            <span data-i18n="projects.securityTag">Segurança</span>
                         </div>
                         <a class="text-link" href="https://github.com/joaohenrique11/Verificador-de-Forca-de-Senha"
                             target="_blank" rel="noopener noreferrer">
-                            Ver Projeto <b>↗</b>
+                            <span data-i18n="projects.viewProject">Ver Projeto</span> <b>↗</b>
                         </a>
                     </div>
                 </article>
@@ -203,26 +222,27 @@
 
         <section class="about section-pad" id="sobre">
             <div class="about-grid">
-                <p class="section-index">02 / SOBRE MIM</p>
+                <p class="section-index" data-i18n="about.index">02 / SOBRE MIM</p>
 
                 <div class="about-main">
-                    <p class="manifesto-copy reveal">
+                    <p class="manifesto-copy reveal" data-i18n-html="about.manifesto">
                         Entender como os sistemas funcionam na base para
                         <strong>proteger, detectar falhas e construir software seguro.</strong>
                     </p>
 
                     <div class="about-profile reveal">
                         <div class="about-photo-wrap">
-                            <img class="img-sobre" src="assets/minha-foto.jpg" alt="Foto de João Henrique">
+                            <img class="img-sobre" src="assets/minha-foto.jpg" alt="Foto de João Henrique"
+                                data-i18n-attr="alt:about.photoAlt">
                         </div>
 
                         <div class="conteudo-sobre">
-                            <h2>Desenvolvedor entusiasta em React e Next.js &amp; Estudante de Cibersegurança</h2>
+                            <h2 data-i18n="about.roleTitle">Desenvolvedor entusiasta em React e Next.js &amp; Estudante de Cibersegurança</h2>
                             <div class="about-meta-row">
-                                <span>IFPE — Campus Garanhuns</span>
-                                <span>Análise e Desenvolvimento de Sistemas</span>
+                                <span data-i18n="about.campus">IFPE — Campus Garanhuns</span>
+                                <span data-i18n="about.degree">Análise e Desenvolvimento de Sistemas</span>
                             </div>
-                            <p>
+                            <p data-i18n="about.bio">
                                 Profissional em formação, cursando Análise e Desenvolvimento de Sistemas no IFPE -
                                 Campus Garanhuns, com forte foco em Desenvolvimento Web e Cibersegurança, aplicando
                                 rigorosamente as boas práticas de engenharia de software.
@@ -232,13 +252,14 @@
 
                     <div class="stacks-block reveal">
                         <div class="stacks-header">
-                            <p class="section-index">HABILIDADES &amp; STACK</p>
-                            <span>Base técnica em segurança defensiva, ofensiva e desenvolvimento web</span>
+                            <p class="section-index" data-i18n="stacks.index">HABILIDADES &amp; STACK</p>
+                            <span data-i18n="stacks.subtitle">Base técnica em segurança defensiva, ofensiva e desenvolvimento web</span>
                         </div>
-                        <div class="stack-cloud" aria-label="Habilidades e tecnologias">
+                        <div class="stack-cloud" aria-label="Habilidades e tecnologias"
+                            data-i18n-attr="aria-label:stacks.aria">
                             <span class="accent">Cybersecurity</span>
                             <span class="large">Linux</span>
-                            <span>Pentest e Análise de Vulnerabilidades</span>
+                            <span data-i18n="stacks.pentest">Pentest e Análise de Vulnerabilidades</span>
                             <span class="accent">SIEM</span>
                             <span class="large">Python</span>
                             <span>FastAPI</span>
@@ -259,13 +280,14 @@
         </section>
 
         <section class="contact section-pad" id="contato">
-            <p class="section-index">03 / CONTATO</p>
+            <p class="section-index" data-i18n="contact.index">03 / CONTATO</p>
             <div class="contact-copy reveal">
-                <p>Disponível para trabalho em Garanhuns - PE ou remoto. Vamos conversar sobre segurança ou desenvolvimento?</p>
-                <h2>Vamos construir<br><span>algo seguro.</span></h2>
+                <p data-i18n="contact.subtitle">Disponível para trabalho em Garanhuns - PE ou remoto. Vamos conversar sobre segurança ou desenvolvimento?</p>
+                <h2 data-i18n-html="contact.title">Vamos construir<br><span>algo seguro.</span></h2>
 
                 <div class="contact-links">
                     <a href="https://wa.me/5587988244224?text=Ol%C3%A1%2C%20fiquei%20interessado%20no%20seu%20trabalho.%20Podemos%20conversar%3F"
+                        data-i18n-attr="href:contact.whatsappHref"
                         target="_blank" rel="noopener noreferrer">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"
                             fill="currentColor" aria-hidden="true">
@@ -313,7 +335,7 @@
 
     <footer>
         <span>© <span id="year"></span> João Henrique</span>
-        <span>Garanhuns, PE • Cibersegurança &amp; Desenvolvimento</span>
+        <span data-i18n="footer.tagline">Garanhuns, PE • Cibersegurança &amp; Desenvolvimento</span>
     </footer>
 
     <script src="script.js"></script>
