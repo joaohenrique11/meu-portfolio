@@ -22,6 +22,7 @@
 
 html {
     scroll-behavior: smooth;
+    overflow-x: clip;
 }
 
 body {
@@ -30,7 +31,7 @@ body {
     color: var(--text);
     font-family: inherit;
     line-height: 1.5;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body.menu-open {
@@ -245,7 +246,7 @@ img {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .hero > *:not(.hero-orbit) {
@@ -461,10 +462,10 @@ img {
 /* Hero Orbit */
 .hero-orbit {
     position: absolute;
-    width: min(49vw, 680px);
+    width: min(42vw, 540px);
     aspect-ratio: 1;
-    right: -9%;
-    top: 5%;
+    right: var(--pad);
+    top: clamp(86px, 11vh, 124px);
     border: 1px solid rgba(92, 165, 255, .1);
     border-radius: 50%;
     pointer-events: none;
@@ -726,6 +727,13 @@ img {
     overflow: hidden;
 }
 
+.feature-card > *,
+.about-grid > *,
+.contact > *,
+.project-grid > * {
+    min-width: 0;
+}
+
 .feature-media {
     position: relative;
     min-height: 520px;
@@ -759,6 +767,8 @@ img {
 .siem-panel {
     position: relative;
     width: 100%;
+    min-width: 0;
+    max-width: 100%;
     padding: 24px;
     border: 1px solid #283a55;
     background: linear-gradient(145deg, rgba(16, 27, 46, .94), rgba(8, 13, 24, .98));
@@ -805,8 +815,10 @@ img {
 
 .siem-top {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     padding-bottom: 16px;
     border-bottom: 1px solid #24344c;
     font-size: 9px;
@@ -889,12 +901,15 @@ img {
     border-radius: 10px;
     background: rgba(8, 13, 23, .86);
     padding: 16px;
+    min-width: 0;
 }
 
 .siem-log-head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-size: 9px;
     letter-spacing: .12em;
     color: #798ca5;
@@ -911,6 +926,7 @@ img {
     display: grid;
     gap: 10px;
     margin-top: 12px;
+    min-width: 0;
 }
 
 .siem-log-rows > div {
@@ -919,12 +935,15 @@ img {
     gap: 10px;
     font-size: 12px;
     color: #c7d4e3;
+    min-width: 0;
 }
 
 .siem-log-rows code {
     font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
     font-size: 11px;
     color: #b7c6d8;
+    min-width: 0;
+    max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1555,9 +1574,10 @@ footer {
     }
 
     .hero-orbit {
-        opacity: .48;
-        right: -32%;
-        width: 80vw;
+        opacity: .4;
+        right: var(--pad);
+        top: 104px;
+        width: min(56vw, 340px);
     }
 
     .orbit-core {
@@ -1613,25 +1633,33 @@ footer {
 @media (max-width: 620px) {
     .hero {
         min-height: 92svh;
+        padding-top: 116px;
     }
 
     .hero h1 {
-        font-size: 13.5vw;
+        font-size: clamp(36px, 10.5vw, 52px);
+        line-height: .94;
     }
 
     .hero-orbit {
-        right: -55%;
-        top: 12%;
-        width: 100vw;
-        opacity: .35;
+        left: calc(50% - min(38vw, 145px));
+        right: auto;
+        top: 96px;
+        width: min(76vw, 290px);
+        opacity: .26;
     }
 
     .orbit-node {
         display: none;
     }
 
+    .hero-tech-flow {
+        gap: 6px;
+        margin-top: 22px;
+    }
+
     .hero-tech-flow span {
-        font-size: 8px;
+        font-size: 9px;
         padding: 6px 9px;
     }
 
@@ -1641,7 +1669,7 @@ footer {
 
     .hero-bottom {
         display: block;
-        margin-top: 28px;
+        margin-top: 24px;
     }
 
     .hero-bottom .round-link {
@@ -1665,34 +1693,181 @@ footer {
         flex-wrap: wrap;
     }
 
+    .projects,
+    .about {
+        padding-top: 76px;
+        padding-bottom: 84px;
+    }
+
+    .section-head {
+        margin-bottom: 42px;
+    }
+
+    .section-head h2 {
+        font-size: clamp(34px, 9.5vw, 48px);
+    }
+
+    .feature-card {
+        border-radius: 20px;
+    }
+
+    .feature-media {
+        min-height: auto;
+        padding: 64px 14px 20px;
+    }
+
+    .media-label {
+        top: 16px;
+        left: 14px;
+        font-size: 10px;
+        padding: 6px 11px;
+    }
+
+    .siem-panel {
+        padding: 14px;
+        border-radius: 14px;
+    }
+
     .siem-flow {
         grid-template-columns: 1fr 1fr;
+        margin: 16px 0;
+    }
+
+    .siem-flow > div {
+        min-height: 76px;
+        padding: 10px;
     }
 
     .siem-flow > i {
         display: none;
     }
 
+    .siem-logs {
+        padding: 12px;
+    }
+
+    .siem-log-rows > div {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .siem-log-rows code {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+        line-height: 1.45;
+    }
+
+    .feature-copy,
+    .card-body {
+        padding: 22px 18px;
+    }
+
+    .feature-copy h3 {
+        font-size: clamp(30px, 8.5vw, 40px);
+        margin: 22px 0 14px;
+    }
+
+    .project-toolbar {
+        margin: 52px 0 24px;
+    }
+
     .project-grid {
         grid-template-columns: 1fr;
+    }
+
+    .card-visual {
+        height: 220px;
+    }
+
+    .card-body h3 {
+        font-size: 24px;
+        margin: 20px 0 12px;
     }
 
     .card-body > p {
         min-height: auto;
     }
 
+    .manifesto-copy {
+        font-size: clamp(24px, 6.8vw, 34px);
+        margin-bottom: 36px;
+    }
+
+    .about-profile {
+        padding: 20px 18px;
+        gap: 22px;
+    }
+
+    .conteudo-sobre h2 {
+        font-size: 22px;
+    }
+
+    .stacks-block {
+        margin-top: 44px;
+        padding-top: 32px;
+    }
+
+    .stack-cloud {
+        gap: 8px;
+    }
+
+    .stack-cloud span {
+        padding: 9px 14px;
+        font-size: 13px;
+        max-width: 100%;
+    }
+
+    .stack-cloud .large {
+        padding: 11px 17px;
+        font-size: 15px;
+    }
+
     .contact {
         min-height: auto;
-        padding-top: 100px;
+        padding-top: 76px;
+        padding-bottom: 76px;
     }
 
     .contact-copy h2 {
-        font-size: 14vw;
+        font-size: clamp(34px, 11vw, 52px);
+    }
+
+    .contact-links {
+        margin-top: 36px;
+    }
+
+    .contact-links a {
+        padding: 12px 15px;
+        font-size: 13px;
+        max-width: 100%;
+        overflow-wrap: anywhere;
     }
 
     footer {
-        gap: 16px;
+        gap: 14px;
         flex-direction: column;
+    }
+}
+
+@media (max-width: 390px) {
+    .brand {
+        font-size: 14px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .lang-btn {
+        padding: 4px 6px;
+        font-size: 9px;
+    }
+
+    .menu-toggle {
+        padding: 6px 10px;
+        font-size: 12px;
     }
 }
 
