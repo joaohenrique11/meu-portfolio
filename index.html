@@ -7,8 +7,22 @@
     <meta name="description"
         content="Portfólio de João Henrique — Cibersegurança, Blue Team, SIEM e Desenvolvimento Web em Garanhuns, PE."
         data-i18n-attr="content:meta.description">
-    <meta name="theme-color" content="#070b14">
+    <meta name="theme-color" content="#0c121e" id="meta-theme-color">
     <title data-i18n="meta.title">Portfólio | João Henrique</title>
+    <script>
+        try {
+            if (localStorage.getItem('portfolio-theme') === 'light') {
+                document.documentElement.dataset.theme = 'light';
+                document.getElementById('meta-theme-color')?.setAttribute('content', '#f4f7fc');
+            }
+        } catch {
+            // Ignore storage errors in restricted environments
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -20,7 +34,10 @@
 
     <header class="site-header">
         <a class="brand" href="#home" aria-label="Voltar ao início do portfólio"
-            data-i18n-attr="aria-label:nav.brandAria">João Henrique</a>
+            data-i18n-attr="aria-label:nav.brandAria">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <span>João Henrique</span>
+        </a>
 
         <div class="header-actions">
             <nav id="main-nav" class="main-nav" aria-label="Navegação principal"
@@ -30,6 +47,20 @@
                 <a href="#sobre" data-i18n="nav.about">Sobre</a>
                 <a href="#contato" data-i18n="nav.contact">Contato</a>
             </nav>
+
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Ativar modo claro"
+                aria-pressed="false" data-i18n-attr="aria-label:theme.toLight">
+                <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                </svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+                <span class="theme-label" data-i18n="theme.light">Claro</span>
+            </button>
 
             <div class="lang-switch" role="group" aria-label="Selecionar idioma"
                 data-i18n-attr="aria-label:nav.langAria">
@@ -44,44 +75,99 @@
 
     <main id="conteudo">
         <section class="hero" id="home">
-            <div class="hero-orbit" aria-hidden="true">
-                <i></i><i></i><i></i>
-                <div class="orbit-core">
-                    <small>JOÃO / HENRIQUE</small>
-                    <strong class="jh-monogram" aria-label="JH"><span>J</span><i></i><span>H</span></strong>
-                    <em>BLUE TEAM</em>
-                </div>
-                <b class="orbit-node node-siem">SIEM</b>
-                <b class="orbit-node node-linux">LINUX</b>
-                <b class="orbit-node node-sec">SEC</b>
-            </div>
+            <div class="hero-duo">
+                <div class="hero-copy">
+                    <p class="eyebrow reveal" data-i18n="hero.eyebrow">Cibersegurança • Blue Team • Desenvolvimento Web</p>
+                    <h1 class="reveal">
+                        <span class="hero-main" data-i18n="hero.greeting">Olá, eu sou</span>
+                        <span class="hero-accent">João Henrique.</span>
+                    </h1>
 
-            <p class="eyebrow reveal" data-i18n="hero.eyebrow">Cibersegurança • Blue Team • Desenvolvimento Web</p>
-            <h1 class="reveal">
-                <span class="hero-main" data-i18n="hero.greeting">Olá, eu sou</span>
-                <span class="hero-accent">João Henrique.</span>
-            </h1>
+                    <div class="hero-tech-flow reveal" aria-label="Linux, Pentest, SIEM e Defesa"
+                        data-i18n-attr="aria-label:hero.flowAria">
+                        <span>LINUX</span><i>→</i><span>PENTEST</span><i>→</i><span>SIEM</span><i>→</i><span
+                            data-i18n="hero.flowDefense">DEFESA</span>
+                    </div>
 
-            <div class="hero-tech-flow reveal" aria-label="Linux, Pentest, SIEM e Defesa"
-                data-i18n-attr="aria-label:hero.flowAria">
-                <span>LINUX</span><i>→</i><span>PENTEST</span><i>→</i><span>SIEM</span><i>→</i><span
-                    data-i18n="hero.flowDefense">DEFESA</span>
-            </div>
+                    <p class="hero-lead reveal" data-i18n="hero.bio">
+                        Aprendendo como os sistemas funcionam para entender onde eles falham.
+                    </p>
 
-            <div class="hero-bottom reveal">
-                <div class="hero-intro">
-                    <p data-i18n="hero.bio">Em formação em cibersegurança, aprendendo como os sistemas funcionam para entender onde eles falham.</p>
-                    <div class="hero-metrics">
+                    <div class="hero-actions reveal">
+                        <a class="btn-primary" href="#projetos">
+                            <span data-i18n="hero.cta">Ver Projetos</span>
+                            <b aria-hidden="true">↓</b>
+                        </a>
+                        <a class="btn-secondary" href="#contato" data-i18n="hero.contactCta">Falar comigo</a>
+                    </div>
+
+                    <div class="hero-metrics reveal">
                         <span><strong>03</strong><small data-i18n="hero.metricProjects">projetos</small></span>
                         <span><strong>ADS</strong><small>IFPE Garanhuns</small></span>
                         <span><strong>SOC</strong><small data-i18n="hero.metricFocus">foco blue team</small></span>
                     </div>
                 </div>
-                <a class="round-link" href="#projetos" aria-label="Ver Projetos"
-                    data-i18n-attr="aria-label:hero.cta">
-                    <span data-i18n="hero.cta">Ver Projetos</span>
-                    <b>↓</b>
-                </a>
+
+                <aside class="hero-palco reveal" aria-label="Painel interativo de foco técnico"
+                    data-i18n-attr="aria-label:win.aria">
+                    <div class="win" id="hero-win">
+                        <div class="win-bar">
+                            <div class="win-title">
+                                <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span>joao-henrique.sec</span>
+                            </div>
+                            <div class="win-ctl">
+                                <button type="button" id="win-min" aria-label="Minimizar janela" aria-expanded="true"
+                                    data-i18n-attr="aria-label:win.minAria">
+                                    <svg viewBox="0 0 14 14" aria-hidden="true">
+                                        <path d="M2 10h10" />
+                                    </svg>
+                                </button>
+                                <button type="button" id="win-next" aria-label="Alternar pilar técnico"
+                                    data-i18n-attr="aria-label:win.nextAria">
+                                    <svg viewBox="0 0 14 14" aria-hidden="true">
+                                        <path d="M2.5 2.5h9v9h-9z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="win-body">
+                            <div class="win-body-inner">
+                                <div class="win-tabs" role="tablist" aria-label="Pilares de atuação"
+                                    data-i18n-attr="aria-label:win.tabsAria">
+                                    <button type="button" class="win-tab is-active" role="tab" aria-selected="true"
+                                        data-pillar="0">01 Blue Team</button>
+                                    <button type="button" class="win-tab" role="tab" aria-selected="false"
+                                        data-pillar="1">02 SIEM</button>
+                                    <button type="button" class="win-tab" role="tab" aria-selected="false"
+                                        data-pillar="2">03 Pentest</button>
+                                    <button type="button" class="win-tab" role="tab" aria-selected="false"
+                                        data-pillar="3">04 Web Dev</button>
+                                </div>
+
+                                <div class="win-stage" aria-live="polite">
+                                    <span class="win-badge" id="win-badge">FOCO PRINCIPAL</span>
+                                    <h2 id="win-heading">Defesa, análise de logs e detecção de ameaças</h2>
+                                    <p id="win-desc">
+                                        Monitoramento contínuo de eventos, identificação de padrões anômalos e resposta orientada a evidências.
+                                    </p>
+                                    <div class="win-chips" id="win-chips">
+                                        <span>SOC</span>
+                                        <span>Log Analysis</span>
+                                        <span>Threat Detection</span>
+                                        <span>Linux</span>
+                                    </div>
+                                </div>
+
+                                <div class="win-foot">
+                                    <span><i aria-hidden="true"></i> <em id="win-foot-label">IFPE Garanhuns • ADS</em></span>
+                                    <a href="#projetos" data-i18n="win.explore">Explorar projetos ↗</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
             </div>
 
             <div class="hero-status reveal">
@@ -90,6 +176,29 @@
                 <em>Garanhuns, PE</em>
             </div>
         </section>
+
+        <div class="ticker-band" aria-label="Áreas e tecnologias" data-i18n-attr="aria-label:ticker.aria">
+            <div class="ticker-track" id="ticker-track">
+                <p class="ticker-group">
+                    <span>BLUE TEAM</span><i aria-hidden="true">✦</i>
+                    <span>SIEM &amp; LOGS</span><i aria-hidden="true">✦</i>
+                    <span>LINUX</span><i aria-hidden="true">✦</i>
+                    <span>PENTEST LABS</span><i aria-hidden="true">✦</i>
+                    <span>PYTHON &amp; FASTAPI</span><i aria-hidden="true">✦</i>
+                    <span>NEXT.JS</span><i aria-hidden="true">✦</i>
+                </p>
+                <p class="ticker-group" aria-hidden="true">
+                    <span>BLUE TEAM</span><i>✦</i>
+                    <span>SIEM &amp; LOGS</span><i>✦</i>
+                    <span>LINUX</span><i>✦</i>
+                    <span>PENTEST LABS</span><i>✦</i>
+                    <span>PYTHON &amp; FASTAPI</span><i>✦</i>
+                    <span>NEXT.JS</span><i>✦</i>
+                </p>
+            </div>
+            <button type="button" class="ticker-toggle" id="ticker-toggle" aria-pressed="false"
+                data-i18n="ticker.pause">Pausar</button>
+        </div>
 
         <section class="projects section-pad" id="projetos">
             <div class="section-head reveal">
@@ -130,7 +239,7 @@
 
                 <div class="feature-copy">
                     <div class="project-meta">
-                        <span>01</span>
+                        <span class="meta-num">01</span>
                         <span>Blue Team • SIEM • Python</span>
                     </div>
                     <h3>BlueEye SIEM</h3>
@@ -160,15 +269,16 @@
             </div>
 
             <div class="project-grid">
-                <article class="project-card reveal">
+                <article class="project-card card-lavender reveal">
                     <div class="card-visual media-visual">
+                        <span class="card-stamp" data-i18n="projects.medusaStamp">Lab Ofensivo</span>
                         <img class="img-projeto" src="assets/01-medusa-ftp-bruteforce.png"
                             alt="Terminal do Kali Linux executando ataque de força bruta em FTP com Medusa"
                             data-i18n-attr="alt:projects.medusaAlt">
                     </div>
                     <div class="card-body">
                         <div class="project-meta">
-                            <span>02</span>
+                            <span class="meta-num">02</span>
                             <span data-i18n="projects.medusaMeta">Kali Linux • Segurança Ofensiva</span>
                         </div>
                         <h3 data-i18n="projects.medusaTitle">Laboratório de Força Bruta com Medusa</h3>
@@ -189,15 +299,16 @@
                     </div>
                 </article>
 
-                <article class="project-card reveal">
+                <article class="project-card card-mint reveal">
                     <div class="card-visual media-visual">
+                        <span class="card-stamp" data-i18n="projects.passwordStamp">App Web</span>
                         <img class="img-projeto img-light-screen" src="assets/projeto-verificador-de-senhas.png"
                             alt="Interface do Verificador de Força de Senhas"
                             data-i18n-attr="alt:projects.passwordAlt">
                     </div>
                     <div class="card-body">
                         <div class="project-meta">
-                            <span>03</span>
+                            <span class="meta-num">03</span>
                             <span data-i18n="projects.passwordMeta">Frontend • Segurança</span>
                         </div>
                         <h3 data-i18n="projects.passwordTitle">Verificador de Força de Senhas</h3>
@@ -237,7 +348,7 @@
                         </div>
 
                         <div class="conteudo-sobre">
-                            <h2 data-i18n="about.roleTitle">Desenvolvedor entusiasta em React e Next.js &amp; Estudante de Cibersegurança</h2>
+                            <h2 data-i18n="about.roleTitle">Desenvolvedor full stack &amp; Estudante de Cibersegurança</h2>
                             <div class="about-meta-row">
                                 <span data-i18n="about.campus">IFPE — Campus Garanhuns</span>
                                 <span data-i18n="about.degree">Análise e Desenvolvimento de Sistemas</span>
@@ -257,20 +368,18 @@
                         </div>
                         <div class="stack-cloud" aria-label="Habilidades e tecnologias"
                             data-i18n-attr="aria-label:stacks.aria">
-                            <span class="accent">Cybersecurity</span>
-                            <span class="large">Linux</span>
+                            <span class="accent-blue">Cybersecurity</span>
+                            <span class="large accent-mint">Linux</span>
                             <span data-i18n="stacks.pentest">Pentest e Análise de Vulnerabilidades</span>
-                            <span class="accent">SIEM</span>
-                            <span class="large">Python</span>
+                            <span class="accent-blue">SIEM</span>
+                            <span class="large accent-lavender">Python</span>
                             <span>FastAPI</span>
-                            <span>Blue Team</span>
+                            <span class="accent-mint">Blue Team</span>
                             <span>Log Analysis</span>
                             <span>Threat Detection</span>
-                            <span class="large">Next.js</span>
-                            <span>React</span>
+                            <span class="large accent-blue">Next.js</span>
                             <span>SQL</span>
-                            <span>SQLite</span>
-                            <span>Docker</span>
+                            <span class="accent-amber">Docker</span>
                             <span>Firebase</span>
                             <span>Git / GitHub</span>
                         </div>
@@ -286,7 +395,7 @@
                 <h2 data-i18n-html="contact.title">Vamos construir<br><span>algo seguro.</span></h2>
 
                 <div class="contact-links">
-                    <a href="https://wa.me/5587988244224?text=Ol%C3%A1%2C%20fiquei%20interessado%20no%20seu%20trabalho.%20Podemos%20conversar%3F"
+                    <a class="contact-primary" href="https://wa.me/5587988244224?text=Ol%C3%A1%2C%20fiquei%20interessado%20no%20seu%20trabalho.%20Podemos%20conversar%3F"
                         data-i18n-attr="href:contact.whatsappHref"
                         target="_blank" rel="noopener noreferrer">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18"
@@ -307,6 +416,9 @@
                         <span>joaoprogramadordev@gmail.com</span>
                         <b>↗</b>
                     </a>
+
+                    <button type="button" class="copy-btn" id="copy-email" data-email="joaoprogramadordev@gmail.com"
+                        data-i18n="contact.copyEmail">Copiar e-mail</button>
 
                     <a href="https://www.linkedin.com/in/jo%C3%A3o-henriquee11/" target="_blank"
                         rel="noopener noreferrer">
